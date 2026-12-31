@@ -11,6 +11,7 @@ import {
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
+import { BASE_PATH } from "@/lib/site";
 
 export function HeroSection() {
   return (
@@ -152,7 +153,7 @@ export function HeroSection() {
                   {/* Editorial Hero Image inside Product Canvas */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-b-[18px] bg-brand-surface">
                     <Image
-                      src="/images/hero-workspace.jpg"
+                      src={`${BASE_PATH}/images/hero-workspace.jpg`}
                       alt="Minimalist sunlit workspace with a modern laptop displaying abstract blue shapes"
                       fill
                       priority

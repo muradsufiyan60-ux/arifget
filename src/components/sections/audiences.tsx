@@ -9,7 +9,12 @@ import {
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { ARIFGET_URLS, CLIENT_FEATURES, FREELANCER_FEATURES } from "@/lib/site";
+import {
+  ARIFGET_URLS,
+  BASE_PATH,
+  CLIENT_FEATURES,
+  FREELANCER_FEATURES,
+} from "@/lib/site";
 
 function FeatureChecklist({ items }: { items: string[] }) {
   return (
@@ -84,7 +89,7 @@ export function AudiencesSection() {
                 <div className="relative overflow-hidden rounded-[26px] border border-brand-border bg-brand-surface p-2 shadow-[0_20px_50px_-24px_rgba(16,24,40,0.14)] sm:p-2.5">
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-brand-surface-alt">
                     <Image
-                      src="/images/for-clients.jpg"
+                      src={`${BASE_PATH}/images/for-clients.jpg`}
                       alt="Two professionals collaborating over a laptop in a bright minimalist studio"
                       fill
                       sizes="(max-width: 1024px) 100vw, 640px"
@@ -143,7 +148,7 @@ export function AudiencesSection() {
                 <div className="relative overflow-hidden rounded-[26px] border border-brand-border bg-white p-2 shadow-[0_20px_50px_-24px_rgba(16,24,40,0.14)] sm:p-2.5">
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-brand-surface">
                     <Image
-                      src="/images/for-freelancers.jpg"
+                      src={`${BASE_PATH}/images/for-freelancers.jpg`}
                       alt="Independent freelancer focused on a laptop at a sunlit minimalist desk"
                       fill
                       sizes="(max-width: 1024px) 100vw, 640px"

@@ -28,6 +28,8 @@ export interface SocialLink {
   id: "linkedin" | "telegram" | "youtube" | "instagram" | "x" | "facebook" | "tiktok";
 }
 
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 /**
  * Verified live URLs on the official Arifget platform (checked HTTP 200).
  * - Freelancers & learners authenticate on arifget.com

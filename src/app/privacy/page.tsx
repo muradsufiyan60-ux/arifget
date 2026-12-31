@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import { ExternalRedirect } from "@/components/sections/external-redirect";
 import { ARIFGET_URLS } from "@/lib/site";
 
 export default function PrivacyRedirectPage() {
-  redirect(ARIFGET_URLS.privacy);
+  return <ExternalRedirect url={ARIFGET_URLS.privacy} label="arifget.com/privacy" />;
 }
