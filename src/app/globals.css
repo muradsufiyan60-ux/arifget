@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-bg: #ffffff;
+  --color-brand-dark: #101828;
+  --color-brand-dark-muted: #1d2939;
+  --color-brand-primary: #3157e8;
+  --color-brand-primary-hover: #2447cf;
+  --color-brand-accent: #6d8cff;
+  --color-brand-surface: #f6f8fc;
+  --color-brand-surface-alt: #eef2fb;
+  --color-brand-border: #e6eaf0;
+  --color-brand-border-strong: #d5dce6;
+  --color-brand-text-secondary: #667085;
+  --color-brand-text-muted: #475467;
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-subtle: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-card: 0 1px 3px rgba(16, 24, 40, 0.04), 0 8px 24px -12px rgba(16, 24, 40, 0.08);
+  --shadow-card-hover: 0 4px 10px rgba(16, 24, 40, 0.05), 0 18px 40px -16px rgba(49, 87, 232, 0.14);
+  --shadow-float: 0 12px 32px -12px rgba(16, 24, 40, 0.14), 0 2px 6px rgba(16, 24, 40, 0.05);
+  --shadow-button: 0 1px 2px rgba(16, 24, 40, 0.08), 0 6px 16px -6px rgba(49, 87, 232, 0.42);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #ffffff;
+  color: #101828;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(49, 87, 232, 0.14);
+  color: #101828;
+}
+
+/* Subtle architectural dot/grid backdrop */
+.bg-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 40, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 40, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-subtle-dots {
+  background-image: radial-gradient(rgba(49, 87, 232, 0.13) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Accessible focus ring across interactive elements */
+:focus-visible {
+  outline: 2px solid #3157e8;
+  outline-offset: 2px;
+}
+
+/* Respect user motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Gentle CSS float keyframes for hero cards (GPU composited, low cost) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes floatSlowDelayed {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@keyframes heroEntrance {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-entrance {
+  animation: heroEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlowDelayed 7.5s ease-in-out infinite;
+  animation-delay: 0.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-entrance,
+  .animate-float-slow,
+  .animate-float-delayed {
+    animation: none;
+  }
+}
